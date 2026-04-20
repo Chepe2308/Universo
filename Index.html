@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <title>Universo</title>
+</head>
+<body>
+    <header>
+    <div class="logo">
+    <a href="#" class="logo-link">Logo</a>
+</div>
+
+    <input type="checkbox" id="check">
+    <label for="check" class="checkbtn">
+        <span></span>
+        <span></span>
+        <span></span>
+    </label>
+
+    <nav class="nav-links">
+        <label for="check" class="close-btn">&times;</label>
+        
+        <ul>
+            <li><a href="#" class="home-link">Inicio</a></li>
+
+            <li class="has-submenu">
+                <input type="checkbox" id="sub1" class="sub-check">
+                <label for="sub1" class="menu-item">
+                    Estructura <span class="arrow">⌵</span>
+                </label>
+                <ul class="submenu">
+                    <li><a href="#">Galaxia</a></li>
+                    <li><a href="#">Halos Galácticos</a></li>
+                </ul>
+            </li>
+
+            <li class="has-submenu">
+                <input type="checkbox" id="sub2" class="sub-check">
+                <label for="sub2" class="menu-item">
+                    Cuerpos Celestes <span class="arrow">⌵</span>
+                </label>
+                <ul class="submenu">
+                    <li><a href="#">Nebulosa</a></li>
+                    <li><a href="#">Estrellas</a></li>
+                    <li><a href="#">Sistema Solar</a></li>
+                    <li><a href="#">Agujeros Negros</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+</header>
+    <main>
+        <section class="hero-section">
+    <div class="text-containerhero">
+        <h1>Explora el Cosmos</h1>
+        <p>Un viaje desde el origen del tiempo hasta los rincones más profundos del espacio.</p>
+    </div>
+
+    <div class="image-containerhero">
+        <model-viewer 
+            src="modelo3d/sistema_solar.glb"
+            alt="Sistema Solar 3D"
+            auto-rotate
+            camera-controls>
+        </model-viewer>
+    </div>
+</section>
+        
+        <section class="secondary-section">
+            <div class="text-containersecondary">
+                <h2>El Big Bang</h2>
+                <p>Hace aproximadamente 13,800 millones de años, el universo comenzó como un punto infinitamente denso y caliente que se expandió de forma masiva.</p>
+            </div>
+
+            <div class="image-containersecondary">
+                <img src="image/What came before the Big Bang_ The mind-bending theories explained — Inverse.jpg" alt="Imagen relacionada al contenido">
+            </div>
+        </section>
+        
+        <section class="card-section">
+                <h2>Componentes Cósmicos</h2>
+            <div class="card-container">
+
+                <article class="card">
+                    <img src="image/La materia oscura, la enigmática fuerza que da forma al universo, nace de partículas que se conde___.jpg" alt="Imagen descriptiva">
+                    <h3>Materia</h3>
+                    <p>Todo lo que vemos, desde estrellas hasta planetas, forma solo el 5% del universo conocido.</p>
+                </article>
+
+                <article class="card">
+                    <img src="image/energia.png" alt="Imagen descriptiva">
+                    <h3>Energía Oscura</h3>
+                    <p>Una fuerza misteriosa que constituye la mayor parte del cosmos y acelera su expansión.</p>
+                </article>
+
+                <article class="card">
+                    <img src="image/Luz y Gravedad.jpg" alt="Imagen descriptiva">
+                    <h3>Gravedad</h3>
+                    <p>La fuerza invisible que mantiene a las galaxias unidas y a los planetas en sus órbitas.</p>
+                </article>
+
+            </div>
+        </section>
+        <section class="container-left">
+            <div class="text-containerleft">
+                <h2>La Expansión Infinita</h2>
+                <p>El universo no es estático; se está estirando constantemente. Las galaxias se alejan unas de otras a velocidades asombrosas.</p>
+                <button>Ver Teorías</button>
+            </div>
+
+            <div class="image-containerleft">
+                <img src="image/Astronomy on Instagram_ “It's not easy to explain The Big Bang artistically but this image here shows at least the universe’s expansion over time_ Tag someone…”.jpg" alt="Imagen ilustrativa">
+            </div>
+        </section>
+        
+        <section class="container-right">
+            <div class="text-containerright">
+                <h2>Nuestra Galaxia</h2>
+                <p>La Vía Láctea es solo una de los cientos de miles de millones de galaxias que existen en el universo observable.</p>
+                <button>Saber más</button>
+            </div>
+
+            <div class="image-containerright">
+                <img src="image/galaxia.jpg" alt="Imagen ilustrativa">
+            </div>
+        </section>
+        
+       <section class="third-section">
+    <div class="text-containerthird">
+        <h2>El Horizonte de Sucesos</h2>
+        <p>En el corazón de muchas galaxias residen agujeros negros supermasivos, regiones donde la física tal como la conocemos deja de existir.</p>
+    </div>
+
+    <div class="image-containerthird">
+        <video autoplay muted loop playsinline>
+            <source src="image/140733-775596128.mp4" type="video/mp4">
+            Tu navegador no soporta videos.
+        </video>
+    </div>
+</section>
+    </main>
+    
+    <footer class="main-footer">
+        <div class="footer-logo">
+            <a href="#">Logo</a>
+        </div>
+        <nav class="nav-footer" aria-label="Navegación secundaria">
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Estructura</a></li>
+                <li><a href="#">Cuerpos Celestes</a></li>
+            </ul>
+        </nav>
+        <hr class="footer-separator">
+        <p>&copy; 2024 Mi Sitio Web. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>

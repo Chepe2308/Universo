@@ -1,0 +1,461 @@
+/* =========================================
+   VARIABLES Y COLORES (MODIFICA AQUÍ)
+   ========================================= */
+:root {
+    --bg-color: #f2f2f2; 
+    --text-primary: #555555; 
+    --accent-color: #888888; 
+    --footer-bg: #f2f2f2; 
+    --footer-text: #999999; 
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo-link {
+    color: #ffffff; /* Blanco puro para resaltar sobre el azul */
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: 700; /* Negrita pronunciada */
+    text-transform: uppercase;
+    letter-spacing: 2px; /* Espaciado entre letras elegante */
+    transition: opacity 0.3s ease;
+}
+
+.logo-link:hover {
+    opacity: 0.8; /* Efecto sutil al pasar el mouse */
+} 
+
+/* =========================================
+   HEADER & BOTÓN HAMBURGUESA
+   ========================================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: #0b1529; /* Azul oscuro como tu imagen */
+    height: 70px;
+    z-index: 1000;
+}
+
+#check { display: none; }
+
+.checkbtn {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.checkbtn span {
+    width: 30px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+}
+
+/* =========================================
+   PANEL LATERAL (ESTILO IMAGEN 2)
+   ========================================= */
+.nav-links {
+    position: fixed;
+    width: 300px;
+    height: 100vh;
+    background: #e0e0e0; /* Gris claro de la imagen */
+    top: 0;
+    right: -100%; /* Escondido a la derecha */
+    transition: all .5s;
+    z-index: 2000;
+    padding: 40px 20px;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+}
+
+/* Mostrar cuando se pica la hamburguesa */
+#check:checked ~ .nav-links {
+    right: 0;
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 30px;
+    cursor: pointer;
+    color: #333;
+}
+
+.nav-links ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    margin-top: 40px;
+}
+
+/* Elementos de la lista */
+.nav-links ul li {
+    width: 100%;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.nav-links ul li a, 
+.menu-item {
+    display: flex;
+    justify-content: space-between; /* Texto izquierda, Flecha derecha */
+    align-items: center;
+    padding: 15px 10px;
+    color: #333;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    text-transform: none; /* Como en la imagen */
+}
+
+/* Resalte Amarillo para Inicio */
+.home-link {
+    color: #ffcc00 !important;
+}
+
+/* =========================================
+   SUBMENÚ DESPLEGABLE (ACORDEÓN)
+   ========================================= */
+.submenu {
+    max-height: 0;
+    overflow: hidden;
+    background: rgba(0,0,0,0.03);
+    transition: max-height 0.3s ease;
+    margin-top: 0 !important;
+}
+
+/* Checkbox oculto para abrir submenú al picar */
+.sub-check { display: none; }
+
+.sub-check:checked ~ .submenu {
+    max-height: 300px; /* Se despliega */
+    display: block !important;
+}
+
+/* Girar flecha al abrir */
+.sub-check:checked ~ .menu-item .arrow {
+    transform: rotate(180deg);
+}
+
+.submenu li a {
+    padding-left: 30px !important;
+    font-size: 16px !important;
+    color: #666 !important;
+}
+
+.arrow {
+    transition: transform 0.3s;
+    font-size: 20px;
+}
+/* =========================================
+   HERO SECTION (CON MODELO 3D)
+   ========================================= */
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 10%;
+    min-height: 70vh;
+
+    /* Fondo espacial pro 🔥 */
+    background: radial-gradient(circle at top, #0b0f2a, #000);
+    color: #fff;
+}
+
+/* =========================================
+   TEXTO
+   ========================================= */
+.text-containerhero {
+    flex: 1;
+}
+
+.text-containerhero h1 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.text-containerhero p {
+    font-size: 1.2rem;
+    color: #ccc;
+}
+
+/* =========================================
+   CONTENEDOR 3D
+   ========================================= */
+.image-containerhero {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* 🔥 MODELO 3D */
+.image-containerhero model-viewer {
+    width: 100%;
+    max-width: 500px;
+    height: 400px;
+
+    /* Sombra tipo flotante */
+    filter: drop-shadow(0px 20px 40px rgba(0,0,0,0.6));
+
+    /* Animación suave al entrar */
+    animation: float 4s ease-in-out infinite;
+}
+
+/* =========================================
+   ANIMACIÓN (efecto flotante)
+   ========================================= */
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+/* =========================================
+   CARDS SECTION (PRODUCTOS POPULARES)
+   ========================================= */
+.card-section {
+    padding: 100px 10%;
+    background-color: #1a0033; /* Morado oscuro pedido */
+    text-align: center;
+}
+
+.card-section h2 {
+    font-size: 2rem;
+    margin-bottom: 60px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #ffffff; /* Blanco pedido */
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+.card {
+    background: #000814; /* Azul oscuro pedido */
+    padding: 40px 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); /* Sombra más fuerte para fondo oscuro */
+    transition: 0.3s ease;
+    color: #ffffff; /* Blanco pedido */
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card img {
+    width: 180px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   SECCIONES LEFT, RIGHT Y SECONDARY (CORREGIDAS)
+   ========================================= */
+.container-left, .container-right, .secondary-section {
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    gap: 60px;
+    width: 100%;
+    background-color: #000000; /* Negro pedido para el fondo profundo */
+    color: #ffffff; /* Blanco pedido para el texto */
+}
+
+.container-right { 
+    flex-direction: row-reverse; 
+    background-color: #1a0033; /* Azul oscuro para variar entre secciones */
+}
+
+.text-containerleft, .text-containerright, .text-containersecondary { 
+    flex: 1; 
+}
+
+/* AQUÍ ESTÁ EL ARREGLO PRINCIPAL */
+.image-containerleft, .image-containerright, .image-containersecondary { 
+    flex: 1;
+    max-width: 50%; 
+    display: flex;
+    justify-content: center;
+}
+
+.image-containerleft img, 
+.image-containerright img, 
+.image-containersecondary img { 
+    max-width: 100%; 
+    height: auto; 
+    border-radius: 10px; 
+}
+
+/* =========================================
+   PENÚLTIMA SECCIÓN (IMAGEN DE FONDO CON TEXTO ENCIMA)
+   ========================================= */
+.third-section {
+    position: relative;
+    height: 500px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0; 
+}
+
+/* Contenedor de imagen que cubre todo */
+.image-containerthird {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.image-containerthird img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    filter: brightness(0.5); /* Para que el texto blanco resalte sobre la imagen */
+}
+
+/* Texto centrado sobre la imagen */
+.text-containerthird {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 40px;
+    border-radius: 10px;
+    max-width: 600px;
+}
+
+.text-containerthird h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #ffffff; /* Blanco pedido */
+}
+
+.text-containerthird p {
+    color: #ffffff; /* Blanco pedido */
+}
+
+/* Mantenemos tu contenedor igual */
+.image-containerthird {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Añadimos esta regla para el video */
+.image-containerthird video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Esto hace que el video cubra todo el fondo sin deformarse */
+    filter: brightness(0.4); /* Lo oscurecemos un poco más para que el texto resalte */
+}
+/* =========================================
+   FOOTER (IDÉNTICO A TU PEDIDO ANTERIOR)
+   ========================================= */
+.main-footer {
+background: radial-gradient(circle at top, #0b0f2a, #000);
+    padding: 60px 0 40px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.footer-logo { margin-bottom: 25px; }
+.footer-logo a {
+    color: var(--text-primary);
+    font-size: 18px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.nav-footer ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.nav-footer a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.footer-separator {
+    width: 80%;
+    border: 0;
+    border-top: 1px solid #ddd;
+    margin-bottom: 25px;
+}
+
+
+
+/* =========================================
+   BOTONES Y RESPONSIVE
+   ========================================= */
+button {
+    background-color: var(--text-primary);
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #000;
+}
+
+@media (max-width: 768px) {
+    header, .hero-section, .container-left, .container-right, .secondary-section {
+        flex-direction: column;
+        text-align: center;
+    }
+    .image-containerhero { justify-content: center; }
+    .nav-links ul { margin-top: 20px; gap: 15px; }
+}
